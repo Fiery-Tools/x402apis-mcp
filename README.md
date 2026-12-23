@@ -27,9 +27,19 @@ profile and channel lookups). Filters: `category`, `max_price_usd`, `network` (C
 This server only reads the directory. It does not make or pay for calls to the listed APIs;
 use an x402 client for that.
 
-## Install
+## Connect
 
-Needs Node.js 20 or newer.
+**Hosted, nothing to install.** Add this URL to any client that supports remote MCP servers
+(streamable HTTP): `https://x402apis.com/api/mcp`. Setup for each client:
+[x402apis.com/mcp](https://x402apis.com/mcp).
+
+```bash
+claude mcp add --transport http x402apis https://x402apis.com/api/mcp
+```
+
+## Install locally
+
+For clients that only run local (stdio) servers. Needs Node.js 20 or newer.
 
 **Claude Code**
 
@@ -65,6 +75,19 @@ The same data is available as a free JSON API, described at
 [x402apis.com/openapi.json](https://x402apis.com/openapi.json), and every page of the site is
 available as markdown (add `.md` to the URL, or see
 [x402apis.com/llms.txt](https://x402apis.com/llms.txt)).
+
+## Using the tools in your own server
+
+The package's main export registers the same tools on any `McpServer`, with your own way of
+fetching the API. This is how the hosted endpoint at x402apis.com/api/mcp is built:
+
+```js
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { INSTRUCTIONS, registerTools } from 'x402apis-mcp';
+
+const server = new McpServer({ name: 'x402apis', version: '1.0.0' }, { instructions: INSTRUCTIONS });
+registerTools(server, { getJson: async (path, params) => /* GET https://x402apis.com + path */ ({}) });
+```
 
 ## Development
 
