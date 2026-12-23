@@ -1,0 +1,46 @@
+{
+  "name": "x402apis-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for x402apis.com: find pay-per-call x402 APIs by task, compare prices and health, and get payment details, from any MCP client.",
+  "type": "module",
+  "bin": {
+    "x402apis-mcp": "server.mjs"
+  },
+  "main": "server.mjs",
+  "files": [
+    "server.mjs",
+    "lib/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "inspect": "npx @modelcontextprotocol/inspector node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "x402",
+    "api-directory",
+    "pay-per-call",
+    "agents",
+    "usdc"
+  ],
+  "homepage": "https://x402apis.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fiery-Tools/x402apis-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Fiery-Tools/x402apis-mcp/issues"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}
