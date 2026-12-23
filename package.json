@@ -1,6 +1,7 @@
 {
   "name": "x402apis-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.Fiery-Tools/x402apis-mcp",
   "description": "MCP server for x402apis.com: find pay-per-call x402 APIs by task, compare prices and health, and get payment details, from any MCP client.",
   "type": "module",
   "bin": {
@@ -11,7 +12,8 @@
     "server.mjs",
     "lib/",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "server.json"
   ],
   "scripts": {
     "start": "node server.mjs",
